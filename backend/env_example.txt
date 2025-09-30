@@ -1,0 +1,5 @@
+# OpenAI API配置
+
+# 其他配置
+FLASK_ENV=development
+FLASK_DEBUG=True

@@ -1,0 +1,10 @@
+flask
+flask-cors
+python-dotenv
+numpy
+datasets
+sqlparse
+openai
+langchain-openai
+langchain-huggingface
+ragas

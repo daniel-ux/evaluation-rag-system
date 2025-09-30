@@ -1,0 +1,42 @@
+[
+  {
+    "question": "List 10 latest films with title and year.",
+    "sql": "SELECT film_id, title, release_year FROM film ORDER BY release_year DESC, film_id DESC LIMIT 10;"
+  },
+  {
+    "question": "Find PG-13 films with length over 100 minutes.",
+    "sql": "SELECT film_id, title, length FROM film WHERE rating = 'PG-13' AND length > 100;"
+  },
+  {
+    "question": "Count films per rating.",
+    "sql": "SELECT rating, COUNT(*) AS cnt FROM film GROUP BY rating ORDER BY cnt DESC;"
+  },
+  {
+    "question": "Insert a new category 'Classics'.",
+    "sql": "INSERT INTO category (name) VALUES ('Classics');"
+  },
+  {
+    "question": "Update category 3 name to 'Drama'.",
+    "sql": "UPDATE category SET name = 'Drama' WHERE category_id = 3;"
+  },
+  {
+    "question": "Delete category 10.",
+    "sql": "DELETE FROM category WHERE category_id = 10;"
+  },
+  {
+    "question": "List active customers with email present.",
+    "sql": "SELECT customer_id, first_name, last_name, email FROM customer WHERE active = 1 AND email IS NOT NULL;"
+  },
+  {
+    "question": "Top 10 customers by rental count.",
+    "sql": "SELECT r.customer_id, COUNT(*) AS rentals FROM rental r GROUP BY r.customer_id ORDER BY rentals DESC, r.customer_id ASC LIMIT 10;"
+  },
+  {
+    "question": "Total payment per customer (top 10).",
+    "sql": "SELECT p.customer_id, SUM(p.amount) AS total_amount FROM payment p GROUP BY p.customer_id ORDER BY total_amount DESC, p.customer_id ASC LIMIT 10;"
+  },
+  {
+    "question": "Films and categories (first 20 rows).",
+    "sql": "SELECT f.title, c.name AS category FROM film f JOIN film_category fc ON fc.film_id = f.film_id JOIN category c ON c.category_id = fc.category_id ORDER BY f.title LIMIT 20;"
+  }
+]
