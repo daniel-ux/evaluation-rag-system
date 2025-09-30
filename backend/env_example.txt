@@ -1,4 +1,5 @@
 # OpenAI API配置
+OPENAI_API_KEY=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
 
 # 其他配置
 FLASK_ENV=development
